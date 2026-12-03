@@ -24,7 +24,7 @@ except ImportError:
     EXCEL_DISPONIVEL = False
 
 st.set_page_config(
-    page_title="Calculadora CNR",
+    page_title="Calculadora CNR - Criado por Naelsen Pinho",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -45,7 +45,7 @@ minuto = agora.minute
 # Condição: Sexta-feira (4) a partir das 08:30 da manhã
 if dia_semana == 4 and (hora > 8 or (hora == 8 and minuto >= 30)):
     if ativar_baloes:
-        st.balloons()  # Dispara os balões apenas se o toggle estiver ativo
+        st.balloons()  # Dispara os balões na tela
     st.warning("🚨 **REGRA DE OURO DA SEXTA:** Sexta-Feira, 08:30 da manhã: **Quem fez, fez!** Quem não fez, só na SEGUNDA! ☕🎉")
 # -----------------------------------------------------------------------------
 
@@ -371,7 +371,7 @@ def gerar_notificacao_pdf(caminho_docx, dic_substituicoes, uc_nome):
             
     return pdf_bytes
 
-st.title("Calculadora de CNR Clandestino")
+st.title("Calculadora de CNR Clandestino - BORA PRODUZIR JUANA SÃO 15HRS JÁ")
 st.write("Análise individual por UC e TOI com base no maior consumo pós-regularização.")
 
 # BARRA LATERAL (SIDEBAR)
@@ -383,7 +383,7 @@ st.sidebar.markdown("---")
 st.sidebar.header("Configuração de Tarifa")
 tarifa_vigente_input = st.sidebar.number_input(
     "Tarifa Vigente (R$/kWh):",
-    value=1.222451,
+    value=1.255906,
     format="%.6f",
     step=0.000001,
     help="Tarifa aplicável para a apuração do valor total faturado."
@@ -520,7 +520,7 @@ if file_historico:
                 if pd.notnull(dt_fim_efetiva):
                     dias_calculados = (dt_fim_efetiva - dt_ini_efetiva).days
                     if dias_calculados > 180:
-                        st.warning(f"⚠️ **Alerta:** O período calculated ({dias_calculados} dias) ultrapassa o limite de **180 dias**. "
+                        st.warning(f"⚠️ **Alerta:** O período calculado ({dias_calculados} dias) ultrapassa o limite de **180 dias**. "
                                    f"Período limitado a 180 dias. **Início Sugerido:** `{(dt_fim_efetiva - pd.Timedelta(days=180)).strftime('%d/%m/%Y')}`.")
                         dias_cobranca = 180
                         dt_ini_efetiva = dt_fim_efetiva - pd.Timedelta(days=180)
