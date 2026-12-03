@@ -371,7 +371,7 @@ def gerar_notificacao_pdf(caminho_docx, dic_substituicoes, uc_nome):
             
     return pdf_bytes
 
-st.title("Calculadora de CNR Clandestino - BORA PRODUZIR JUANA SÃO 15HRS JÁ")
+st.title("Calculadora de CNR Clandestino - ")
 st.write("Análise individual por UC e TOI com base no maior consumo pós-regularização.")
 
 # BARRA LATERAL (SIDEBAR)
